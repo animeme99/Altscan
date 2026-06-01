@@ -1,0 +1,60 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: altintel
+      POSTGRES_PASSWORD: altintel
+      POSTGRES_DB: altintel
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./packages/db/migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U altintel -d altintel"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: valkey/valkey:8-alpine
+    ports:
+      - "6379:6379"
+    command: ["valkey-server", "--save", "", "--appendonly", "no"]
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    image: oven/bun:1.3.13
+    working_dir: /app
+    command: ["bun", "run", "--cwd", "apps/api", "dev"]
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      API_PORT: 8787
+      DATABASE_URL: postgres://altintel:altintel@postgres:5432/altintel
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "8787:8787"
+    volumes:
+      - .:/app
+
+  worker:
+    image: oven/bun:1.3.13
+    working_dir: /app
+    command: ["bun", "run", "--cwd", "apps/worker", "dev"]
+    depends_on:
+      - postgres
+      - redis
+    environment:
+      DATABASE_URL: postgres://altintel:altintel@postgres:5432/altintel
+      REDIS_URL: redis://redis:6379
+    volumes:
+      - .:/app
+
+volumes:
+  postgres_data:

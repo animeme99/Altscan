@@ -1,0 +1,853 @@
+# AltIntel CoinGlass Endpoint Registry
+# Version: 1.0-final
+# Date: 2026-05-02
+# Every endpoint must be entitlement-probed with the actual Standard API key.
+endpoints:
+  - key: futures_supported_coins
+    category: futures_universe
+    path: /api/futures/supported-coins
+    priority: P0
+    ui_surface:
+      - mapping
+    refresh: 6h
+    entitlement_probe: true
+    description: "Supported futures coins"
+  - key: futures_supported_exchange_pairs
+    category: futures_universe
+    path: /api/futures/supported-exchange-pairs
+    priority: P0
+    ui_surface:
+      - mapping
+    refresh: 6h
+    entitlement_probe: true
+    description: "Supported futures exchange pairs"
+  - key: futures_pairs_markets
+    category: futures_universe
+    path: /api/futures/pairs-markets
+    priority: P0
+    ui_surface:
+      - scanner
+      - market_lab
+    refresh: 1m
+    entitlement_probe: true
+    description: "Futures pair market snapshot"
+  - key: futures_coins_price_change
+    category: futures_universe
+    path: /api/futures/coins-price-change
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 5m
+    entitlement_probe: true
+    description: "Coins price change"
+  - key: futures_price_history
+    category: futures_universe
+    path: /api/futures/price/history
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Futures price history"
+  - key: oi_history
+    category: open_interest
+    path: /api/futures/open-interest/history
+    priority: P0
+    ui_surface:
+      - scanner
+      - coin_detail
+    refresh: 5m
+    entitlement_probe: true
+    description: "Pair open interest OHLC history"
+  - key: oi_aggregated_history
+    category: open_interest
+    path: /api/futures/open-interest/aggregated-history
+    priority: P0
+    ui_surface:
+      - scanner
+      - market_lab
+    refresh: 5m
+    entitlement_probe: true
+    description: "Aggregated OI OHLC history"
+  - key: oi_aggregated_stablecoin
+    category: open_interest
+    path: /api/futures/open-interest/aggregated-stablecoin-history
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 15m
+    entitlement_probe: true
+    description: "Stablecoin-margined aggregated OI"
+  - key: oi_aggregated_coin_margin
+    category: open_interest
+    path: /api/futures/open-interest/aggregated-coin-margin-history
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 15m
+    entitlement_probe: true
+    description: "Coin-margined aggregated OI"
+  - key: oi_exchange_list
+    category: open_interest
+    path: /api/futures/open-interest/exchange-list
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 10m
+    entitlement_probe: true
+    description: "OI by exchange"
+  - key: oi_exchange_history_chart
+    category: open_interest
+    path: /api/futures/open-interest/exchange-history-chart
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "OI history chart by exchange"
+  - key: funding_exchange_list
+    category: funding
+    path: /api/futures/funding-rate/exchange-list
+    priority: P0
+    ui_surface:
+      - scanner
+    refresh: 5m
+    entitlement_probe: true
+    description: "Funding by exchange"
+  - key: funding_history
+    category: funding
+    path: /api/futures/funding-rate/history
+    priority: P0
+    ui_surface:
+      - coin_detail
+    refresh: 5m
+    entitlement_probe: true
+    description: "Funding history"
+  - key: funding_oi_weight_history
+    category: funding
+    path: /api/futures/funding-rate/oi-weight-history
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 15m
+    entitlement_probe: true
+    description: "OI-weighted funding"
+  - key: funding_vol_weight_history
+    category: funding
+    path: /api/futures/funding-rate/vol-weight-history
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 15m
+    entitlement_probe: true
+    description: "Volume-weighted funding"
+  - key: funding_accumulated_exchange_list
+    category: funding
+    path: /api/futures/funding-rate/accumulated-exchange-list
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 30m
+    entitlement_probe: true
+    description: "Accumulated funding"
+  - key: funding_arbitrage
+    category: funding
+    path: /api/futures/funding-rate/arbitrage
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 30m
+    entitlement_probe: true
+    description: "Funding arbitrage"
+  - key: global_long_short_account_ratio
+    category: long_short
+    path: /api/futures/global-long-short-account-ratio/history
+    priority: P0
+    ui_surface:
+      - scanner
+      - coin_detail
+    refresh: 5m
+    entitlement_probe: true
+    description: "Global long short account ratio"
+  - key: top_long_short_account_ratio
+    category: long_short
+    path: /api/futures/top-long-short-account-ratio/history
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: 10m
+    entitlement_probe: true
+    description: "Top trader account ratio"
+  - key: top_long_short_position_ratio
+    category: long_short
+    path: /api/futures/top-long-short-position-ratio/history
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: 10m
+    entitlement_probe: true
+    description: "Top trader position ratio"
+  - key: taker_buy_sell_exchange_list
+    category: orderflow
+    path: /api/futures/taker-buy-sell-volume/exchange-list
+    priority: P0
+    ui_surface:
+      - scanner
+    refresh: 5m
+    entitlement_probe: true
+    description: "Futures taker buy/sell by exchange"
+  - key: aggregated_taker_buy_sell_history
+    category: orderflow
+    path: /api/futures/aggregated-taker-buy-sell-volume/history
+    priority: P0
+    ui_surface:
+      - scanner
+      - coin_detail
+    refresh: 5m
+    entitlement_probe: true
+    description: "Aggregated futures taker buy/sell"
+  - key: futures_cvd_history
+    category: orderflow
+    path: /api/futures/cvd/history
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: 10m
+    entitlement_probe: true
+    description: "Futures CVD history"
+  - key: futures_aggregated_cvd_history
+    category: orderflow
+    path: /api/futures/aggregated-cvd/history
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: 10m
+    entitlement_probe: true
+    description: "Aggregated futures CVD history"
+  - key: futures_footprint_history
+    category: orderflow
+    path: /api/futures/volume/footprint-history
+    priority: P2
+    ui_surface:
+      - coin_detail
+      - market_lab
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Futures footprint history"
+  - key: liquidation_order
+    category: liquidation
+    path: /api/futures/liquidation/order
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 5m
+    entitlement_probe: true
+    description: "Recent liquidation orders"
+  - key: liquidation_history
+    category: liquidation
+    path: /api/futures/liquidation/history
+    priority: P0
+    ui_surface:
+      - scanner
+      - coin_detail
+    refresh: 5m
+    entitlement_probe: true
+    description: "Pair liquidation history"
+  - key: liquidation_aggregated_history
+    category: liquidation
+    path: /api/futures/liquidation/aggregated-history
+    priority: P0
+    ui_surface:
+      - market_lab
+    refresh: 5m
+    entitlement_probe: true
+    description: "Aggregated liquidation history"
+  - key: liquidation_exchange_list
+    category: liquidation
+    path: /api/futures/liquidation/exchange-list
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 10m
+    entitlement_probe: true
+    description: "Liquidation by exchange"
+  - key: liquidation_coin_list
+    category: liquidation
+    path: /api/futures/liquidation/coin-list
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 10m
+    entitlement_probe: true
+    description: "Top liquidated coins"
+  - key: liquidation_map
+    category: liquidation
+    path: /api/futures/liquidation/map
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Pair liquidation map"
+  - key: liquidation_aggregated_map
+    category: liquidation
+    path: /api/futures/liquidation/aggregated-map
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 15m
+    entitlement_probe: true
+    description: "Aggregated liquidation map"
+  - key: liquidation_heatmap_model1
+    category: liquidation
+    path: /api/futures/liquidation/heatmap/model1
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Pair liquidation heatmap"
+  - key: liquidation_aggregated_heatmap_model1
+    category: liquidation
+    path: /api/futures/liquidation/aggregated-heatmap/model1
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 30m
+    entitlement_probe: true
+    description: "Aggregated liquidation heatmap"
+  - key: liquidation_max_pain
+    category: liquidation
+    path: /api/futures/liquidation/max-pain
+    priority: P1
+    ui_surface:
+      - scanner
+      - coin_detail
+    refresh: 15m
+    entitlement_probe: true
+    description: "Liquidation max pain"
+  - key: futures_orderbook_ask_bids_history
+    category: orderbook
+    path: /api/futures/orderbook/ask-bids-history
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: 10m
+    entitlement_probe: true
+    description: "Futures ask/bid depth history"
+  - key: futures_orderbook_aggregated_ask_bids_history
+    category: orderbook
+    path: /api/futures/orderbook/aggregated-ask-bids-history
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 10m
+    entitlement_probe: true
+    description: "Aggregated futures ask/bid depth history"
+  - key: futures_orderbook_heatmap
+    category: orderbook
+    path: /api/futures/orderbook/history
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Futures orderbook heatmap"
+  - key: futures_large_limit_order
+    category: orderbook
+    path: /api/futures/orderbook/large-limit-order
+    priority: P1
+    ui_surface:
+      - scanner
+      - coin_detail
+    refresh: 10m
+    entitlement_probe: true
+    description: "Futures large limit orders"
+  - key: futures_large_limit_order_history
+    category: orderbook
+    path: /api/futures/orderbook/large-limit-order-history
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 30m
+    entitlement_probe: true
+    description: "Futures large limit order history"
+  - key: spot_supported_coins
+    category: spot
+    path: /api/spot/supported-coins
+    priority: P0
+    ui_surface:
+      - mapping
+    refresh: 6h
+    entitlement_probe: true
+    description: "Supported spot coins"
+  - key: spot_supported_exchange_pairs
+    category: spot
+    path: /api/spot/supported-exchange-pairs
+    priority: P0
+    ui_surface:
+      - mapping
+    refresh: 6h
+    entitlement_probe: true
+    description: "Supported spot exchange pairs"
+  - key: spot_coins_markets
+    category: spot
+    path: /api/spot/coins-markets
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 5m
+    entitlement_probe: true
+    description: "Spot coin markets"
+  - key: spot_pairs_markets
+    category: spot
+    path: /api/spot/pairs-markets
+    priority: P1
+    ui_surface:
+      - scanner
+    refresh: 5m
+    entitlement_probe: true
+    description: "Spot pair markets"
+  - key: spot_taker_buy_sell_history
+    category: spot
+    path: /api/spot/taker-buy-sell-volume/history
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: 10m
+    entitlement_probe: true
+    description: "Spot taker buy/sell history"
+  - key: spot_orderbook_ask_bids_history
+    category: spot
+    path: /api/spot/orderbook/ask-bids-history
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: 10m
+    entitlement_probe: true
+    description: "Spot ask/bid depth history"
+  - key: spot_orderbook_aggregated_ask_bids_history
+    category: spot
+    path: /api/spot/orderbook/aggregated-ask-bids-history
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 10m
+    entitlement_probe: true
+    description: "Aggregated spot ask/bid depth"
+  - key: spot_large_limit_order
+    category: spot
+    path: /api/spot/orderbook/large-limit-order
+    priority: P1
+    ui_surface:
+      - scanner
+      - coin_detail
+    refresh: 10m
+    entitlement_probe: true
+    description: "Spot large limit orders"
+  - key: spot_orderbook_heatmap
+    category: spot
+    path: /api/spot/orderbook/history
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Spot orderbook heatmap"
+  - key: spot_footprint_history
+    category: spot
+    path: /api/spot/volume/footprint-history
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Spot footprint history"
+  - key: spot_aggregated_cvd_history
+    category: spot
+    path: /api/spot/aggregated-cvd/history
+    priority: P1
+    ui_surface:
+      - coin_detail
+    refresh: 10m
+    entitlement_probe: true
+    description: "Spot aggregated CVD history"
+  - key: spot_netflow_list
+    category: spot
+    path: /api/spot/netflow-list
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 30m
+    entitlement_probe: true
+    description: "Spot netflow list; optional spot exchange flow"
+  - key: futures_rsi_list
+    category: indicators
+    path: /api/futures/rsi/list
+    priority: P1
+    ui_surface:
+      - scanner
+    refresh: 10m
+    entitlement_probe: true
+    description: "Futures RSI list"
+  - key: futures_macd_list
+    category: indicators
+    path: /api/futures/macd/list
+    priority: P1
+    ui_surface:
+      - scanner
+    refresh: 10m
+    entitlement_probe: true
+    description: "Futures MACD list"
+  - key: futures_ema_list
+    category: indicators
+    path: /api/futures/ema/list
+    priority: P1
+    ui_surface:
+      - scanner
+    refresh: 10m
+    entitlement_probe: true
+    description: "Futures EMA list"
+  - key: futures_atr_list
+    category: indicators
+    path: /api/futures/avg-true-range/list
+    priority: P1
+    ui_surface:
+      - scanner
+    refresh: 10m
+    entitlement_probe: true
+    description: "Futures ATR list"
+  - key: futures_indicator_rsi
+    category: indicators
+    path: /api/futures/indicators/rsi
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Pair RSI"
+  - key: futures_indicator_macd
+    category: indicators
+    path: /api/futures/indicators/macd
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Pair MACD"
+  - key: futures_indicator_ema
+    category: indicators
+    path: /api/futures/indicators/ema
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Pair EMA"
+  - key: futures_indicator_ma
+    category: indicators
+    path: /api/futures/indicators/ma
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Pair MA"
+  - key: futures_indicator_atr
+    category: indicators
+    path: /api/futures/indicators/avg-true-range
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Pair ATR"
+  - key: futures_indicator_boll
+    category: indicators
+    path: /api/futures/indicators/boll
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Pair Bollinger Bands"
+  - key: option_info
+    category: options
+    path: /api/option/info
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 30m
+    entitlement_probe: true
+    description: "Options info"
+  - key: option_exchange_oi_history
+    category: options
+    path: /api/option/exchange-oi-history
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 30m
+    entitlement_probe: true
+    description: "Options exchange OI history"
+  - key: option_exchange_vol_history
+    category: options
+    path: /api/option/exchange-vol-history
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 30m
+    entitlement_probe: true
+    description: "Options exchange volume history"
+  - key: option_max_pain
+    category: options
+    path: /api/option/max-pain
+    priority: P1
+    ui_surface:
+      - dashboard
+      - market_lab
+    refresh: 30m
+    entitlement_probe: true
+    description: "Options max pain"
+  - key: bitcoin_etf_list
+    category: etf
+    path: /api/etf/bitcoin/list
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 6h
+    entitlement_probe: true
+    description: "BTC ETF list"
+  - key: bitcoin_etf_flow_history
+    category: etf
+    path: /api/etf/bitcoin/flow-history
+    priority: P1
+    ui_surface:
+      - dashboard
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "BTC ETF flow history"
+  - key: bitcoin_etf_aum
+    category: etf
+    path: /api/etf/bitcoin/aum
+    priority: P1
+    ui_surface:
+      - dashboard
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "BTC ETF AUM"
+  - key: bitcoin_etf_history
+    category: etf
+    path: /api/etf/bitcoin/history
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "BTC ETF history"
+  - key: bitcoin_etf_net_assets_history
+    category: etf
+    path: /api/etf/bitcoin/net-assets/history
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "BTC ETF net assets"
+  - key: bitcoin_etf_premium_discount_history
+    category: etf
+    path: /api/etf/bitcoin/premium-discount/history
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "BTC ETF premium/discount"
+  - key: bitcoin_etf_price_history
+    category: etf
+    path: /api/etf/bitcoin/price/history
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "BTC ETF price history"
+  - key: ethereum_etf_flow_history
+    category: etf
+    path: /api/etf/ethereum/flow-history
+    priority: P1
+    ui_surface:
+      - dashboard
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "ETH ETF flow"
+  - key: solana_etf_flow_history
+    category: etf
+    path: /api/etf/solana/flow-history
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "SOL ETF flow"
+  - key: xrp_etf_flow_history
+    category: etf
+    path: /api/etf/xrp/flow-history
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "XRP ETF flow"
+  - key: fear_greed_history
+    category: macro_index
+    path: /api/index/fear-greed-history
+    priority: P1
+    ui_surface:
+      - dashboard
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "Fear & Greed history"
+  - key: bitcoin_dominance
+    category: macro_index
+    path: /api/index/bitcoin-dominance
+    priority: P1
+    ui_surface:
+      - dashboard
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "BTC dominance"
+  - key: stablecoin_marketcap_history
+    category: macro_index
+    path: /api/index/stableCoin-marketCap-history
+    priority: P1
+    ui_surface:
+      - dashboard
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "Stablecoin market cap history"
+  - key: coinbase_premium_index
+    category: macro_index
+    path: /api/coinbase-premium-index
+    priority: P1
+    ui_surface:
+      - dashboard
+      - market_lab
+    refresh: 15m
+    entitlement_probe: true
+    description: "Coinbase premium index"
+  - key: bitcoin_correlation
+    category: macro_index
+    path: /api/index/bitcoin-correlation
+    priority: P1
+    ui_surface:
+      - market_lab
+    refresh: 1h
+    entitlement_probe: true
+    description: "BTC correlation"
+  - key: bitcoin_vs_global_m2_growth
+    category: macro_index
+    path: /api/index/bitcoin-vs-global-m2-growth
+    priority: P2
+    ui_surface:
+      - market_lab
+    refresh: 6h
+    entitlement_probe: true
+    description: "BTC vs Global M2 growth"
+  - key: ahr999
+    category: cycle
+    path: /api/index/ahr999
+    priority: P3
+    ui_surface:
+      - market_lab
+    refresh: 1d
+    entitlement_probe: true
+    description: "AHR999 cycle context"
+  - key: puell_multiple
+    category: cycle
+    path: /api/index/puell-multiple
+    priority: P3
+    ui_surface:
+      - market_lab
+    refresh: 1d
+    entitlement_probe: true
+    description: "Puell Multiple"
+  - key: bitcoin_rainbow_chart
+    category: cycle
+    path: /api/index/bitcoin/rainbow-chart
+    priority: P3
+    ui_surface:
+      - market_lab
+    refresh: 1d
+    entitlement_probe: true
+    description: "BTC Rainbow Chart"
+  - key: pi_cycle_indicator
+    category: cycle
+    path: /api/index/pi-cycle-indicator
+    priority: P3
+    ui_surface:
+      - market_lab
+    refresh: 1d
+    entitlement_probe: true
+    description: "Pi Cycle Indicator"
+  - key: two_year_ma_multiplier
+    category: cycle
+    path: /api/index/2-year-ma-multiplier
+    priority: P3
+    ui_surface:
+      - market_lab
+    refresh: 1d
+    entitlement_probe: true
+    description: "2Y MA multiplier"
+  - key: golden_ratio_multiplier
+    category: cycle
+    path: /api/index/golden-ratio-multiplier
+    priority: P3
+    ui_surface:
+      - market_lab
+    refresh: 1d
+    entitlement_probe: true
+    description: "Golden Ratio Multiplier"
+  - key: stock_flow
+    category: cycle
+    path: /api/index/stock-flow
+    priority: P3
+    ui_surface:
+      - market_lab
+    refresh: 1d
+    entitlement_probe: true
+    description: "Stock-to-Flow"
+  - key: economic_calendar
+    category: calendar
+    path: /api/calendar/economic-data
+    priority: P1
+    ui_surface:
+      - dashboard
+      - market_lab
+    refresh: 6h
+    entitlement_probe: true
+    description: "Economic calendar"
+  - key: token_unlock_list
+    category: unlock
+    path: /api/coin/unlock-list
+    priority: P1
+    ui_surface:
+      - scanner
+      - market_lab
+    refresh: 6h
+    entitlement_probe: true
+    description: "Token unlock list"
+  - key: token_vesting
+    category: unlock
+    path: /api/coin/vesting
+    priority: P2
+    ui_surface:
+      - coin_detail
+    refresh: on_demand
+    entitlement_probe: true
+    description: "Token vesting details"

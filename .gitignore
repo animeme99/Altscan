@@ -1,0 +1,16 @@
+node_modules
+dist
+output
+.agents
+.env
+.env.local
+.env.production
+.DS_Store
+*.log
+coverage
+.vite
+.turbo
+tmp
+.tmp
+skills-lock.json
+*.tsbuildinfo
